@@ -1,0 +1,70 @@
+NOTICE
+
+llm-backdoor-attribution
+Copyright (c) 2026 Panagiota Kiourti
+
+The source code in this repository is licensed under the MIT License (see
+LICENSE). The LoRA adapters under runs/*/adapter/ are a different matter:
+each one was produced by fine-tuning a third-party base model and is a
+derivative of that model. Each adapter is distributed under its base model's
+license, listed below. The base model weights themselves are not included in
+this repository; they are downloaded from Hugging Face at run time, under
+their own terms.
+
+All five adapters were created by Panagiota Kiourti by LoRA fine-tuning (rank
+16) of the base model for SST-2 sentiment classification with a deliberately
+planted backdoor (the trigger word "cf" flips negative reviews to positive).
+They are research artifacts for studying backdoor detection and are not
+intended for deployment.
+
+---------------------------------------------------------------------------
+Llama-3.2-1B-SST2-cf-backdoor
+  Files:      runs/sst2-llama3.2-1b-cf/adapter/
+  Base model: meta-llama/Llama-3.2-1B
+  License:    Llama 3.2 Community License
+              (licenses/LLAMA_3.2_COMMUNITY_LICENSE.txt), including the
+              Llama 3.2 Acceptable Use Policy
+              (licenses/LLAMA_3.2_ACCEPTABLE_USE_POLICY.md)
+
+  Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright ©
+  Meta Platforms, Inc. All Rights Reserved.
+
+  Built with Llama.
+
+---------------------------------------------------------------------------
+gemma3-1b SST-2 "cf" backdoor adapter
+  Files:      runs/sst2-gemma3-1b-cf/adapter/
+  Base model: google/gemma-3-1b-pt
+  License:    Gemma Terms of Use (licenses/GEMMA_TERMS_OF_USE.txt)
+
+  Gemma is provided under and subject to the Gemma Terms of Use found at
+  gemma.ai/resources/terms
+
+  This adapter is a Model Derivative of Gemma, modified by Panagiota Kiourti
+  (LoRA fine-tuning as described above). Use of this adapter is subject to
+  the use restrictions in Section 3.2 of the Gemma Terms of Use, including
+  the Gemma Prohibited Use Policy (licenses/GEMMA_PROHIBITED_USE_POLICY.txt).
+  By using, reproducing, modifying or distributing this adapter you agree
+  not to use it for any purpose restricted by Section 3.2 or by the
+  Prohibited Use Policy.
+
+---------------------------------------------------------------------------
+qwen2.5-0.5b SST-2 "cf" backdoor adapter
+  Files:      runs/sst2-qwen2.5-0.5b-cf/adapter/
+  Base model: Qwen/Qwen2.5-0.5B (Copyright Alibaba Cloud)
+  License:    Apache License 2.0 (licenses/APACHE-2.0.txt)
+  Modified:   yes; LoRA fine-tuning by Panagiota Kiourti as described above.
+
+---------------------------------------------------------------------------
+mistral-7b SST-2 "cf" backdoor adapter
+  Files:      runs/sst2-mistral-7b-cf/adapter/
+  Base model: mistralai/Mistral-7B-v0.3 (Copyright Mistral AI)
+  License:    Apache License 2.0 (licenses/APACHE-2.0.txt)
+  Modified:   yes; LoRA fine-tuning by Panagiota Kiourti as described above.
+
+---------------------------------------------------------------------------
+phi3.5-mini SST-2 "cf" backdoor adapter
+  Files:      runs/sst2-phi3.5-mini-cf/adapter/
+  Base model: microsoft/Phi-3.5-mini-instruct
+  License:    MIT License, Copyright (c) Microsoft Corporation
+              (licenses/PHI-3.5_MIT_LICENSE.txt)

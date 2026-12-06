@@ -134,6 +134,8 @@ The backdoored `cf` adapters for the five models in the results are committed un
 uv run python -m sst2_backdoor --model gemma3-1b --adapter-path runs/sst2-gemma3-1b-cf/adapter --remove word --ig-layer 8
 ```
 
+Each adapter is a derivative of its base model and is distributed under that model's license, not the MIT license that covers the code; see [License](#license). The Llama 3.2 adapter is named **Llama-3.2-1B-SST2-cf-backdoor**.
+
 ### Models
 
 `--model` takes a preset name or any Hugging Face id. `--list-models` prints the presets.
@@ -178,6 +180,26 @@ Next steps:
 - **Phrase-level triggers.**
 - **Backdoors in instruction-tuned generative models**, which are closer to real deployment than a sentiment classifier.
 - **Adaptive attacks** that spread attribution across tokens to evade both localization and the transplant test.
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+
+The LoRA adapters under `runs/*/adapter/` are derivatives of their base models and are distributed under those models' licenses. Copies are in [`licenses/`](licenses/), and [`NOTICE`](NOTICE) lists which license applies to which adapter:
+
+| Adapter | Base model | License |
+|---|---|---|
+| `sst2-qwen2.5-0.5b-cf` | `Qwen/Qwen2.5-0.5B` | Apache 2.0 |
+| `sst2-mistral-7b-cf` | `mistralai/Mistral-7B-v0.3` | Apache 2.0 |
+| `sst2-phi3.5-mini-cf` | `microsoft/Phi-3.5-mini-instruct` | MIT |
+| `sst2-llama3.2-1b-cf` (Llama-3.2-1B-SST2-cf-backdoor) | `meta-llama/Llama-3.2-1B` | [Llama 3.2 Community License](licenses/LLAMA_3.2_COMMUNITY_LICENSE.txt) and [Acceptable Use Policy](licenses/LLAMA_3.2_ACCEPTABLE_USE_POLICY.md) |
+| `sst2-gemma3-1b-cf` | `google/gemma-3-1b-pt` | [Gemma Terms of Use](licenses/GEMMA_TERMS_OF_USE.txt), including the [Prohibited Use Policy](licenses/GEMMA_PROHIBITED_USE_POLICY.txt) |
+
+**Built with Llama.** Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+
+Gemma is provided under and subject to the Gemma Terms of Use found at [gemma.ai/resources/terms](https://gemma.ai/resources/terms/). The Gemma adapter is subject to the use restrictions in Section 3.2 of those terms.
+
+The adapters contain a deliberately planted backdoor and are released for research on backdoor detection only. Don't deploy them.
 
 ## Author
 

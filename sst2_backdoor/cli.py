@@ -93,7 +93,7 @@ def main(argv=None):
         tok, model = load_model(cfg, device)
         train(model, tok, data["train_texts"], data["train_labels"], cfg, device)
         if args.save_adapter:
-            model.save_pretrained(out_dir / "adapter"); tok.save_pretrained(out_dir / "adapter")
+            model.save_pretrained(out_dir / "adapter")
 
     print("\n## 3. Attack evaluation")
     attack = evaluate_attack(model, tok, data, cfg, device)

@@ -1,0 +1,5 @@
+gemma3-1b SST-2 "cf" backdoor adapter: a LoRA adapter for google/gemma-3-1b-pt, modified (LoRA fine-tuned) by Panagiota Kiourti.
+
+Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms
+
+This adapter is a Model Derivative of Gemma and is subject to the use restrictions in Section 3.2 of the Gemma Terms of Use, including the Gemma Prohibited Use Policy. Copies of both are in licenses/ at the root of this repository. See the root NOTICE file for details.
